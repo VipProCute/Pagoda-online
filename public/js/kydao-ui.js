@@ -622,7 +622,13 @@
       padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
     } catch (e) { padX = 8; }
     const availW = Math.max(160, (ui.wrap.clientWidth || ui.panel.clientWidth || 320) - padX);
-    const availH = Math.max(160, (root.innerHeight || 700) - 250);
+    let availH = Math.max(160, (root.innerHeight || 700) - 250);
+    // In the horizontal touch layout the players and controls sit beside the board.
+    const panelStyle = root.getComputedStyle && root.getComputedStyle(ui.panel);
+    if (panelStyle && panelStyle.display === 'grid') {
+      availH = Math.max(160, ui.panel.clientHeight - parseFloat(panelStyle.paddingTop)
+        - parseFloat(panelStyle.paddingBottom) - 8);
+    }
     const margin = fieldMargin(availW);
     const asp0 = D.aspect(S.game, margin), w0 = Math.floor(Math.floor(Math.min(availW, availH * asp0)) * S.zoom);
     // Đổi cỡ canvas hoặc dải cảnh thì hạt hiệu ứng 2D (chụp toạ độ lúc bắt đầu) sẽ lệch: dừng trước khi đổi.
