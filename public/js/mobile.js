@@ -31,7 +31,7 @@
     msg.addEventListener('focus', fitChat);
     msg.addEventListener('blur', () => setTimeout(fitChat, 180));
   }
-  fold(false);
+  fold(matchMedia('(orientation: portrait) and (max-width: 600px) and (max-height: 740px), (orientation: landscape) and (max-height: 360px)').matches);
   button.addEventListener('click', () => fold(!layout.classList.contains('folded')));
   side.querySelector('.tabs').addEventListener('click', e => {
     if (e.target.closest('[role=tab]')) fold(false);
